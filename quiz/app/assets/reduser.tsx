@@ -15,7 +15,7 @@ export const reducer = (state: State, action: Action) => {
       if (question) {
         const answerItem: Answer = {
           questionId: state.currentQuestionId,
-          answer:answer,
+          answer: answer,
           status: answer === question.answer,
         };
         return { ...state, answers: [...state.answers, answerItem] };
@@ -25,6 +25,10 @@ export const reducer = (state: State, action: Action) => {
     case "REVIEW": {
       return { ...state, review: true };
     }
+    case "RESTART": {
+      return { ...state, answers: [], reviev: false, currentQuestionId: -1 };
+    }
+
     default:
       return state;
   }

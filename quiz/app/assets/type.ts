@@ -32,3 +32,6 @@ export type Action=
     type:"REVIEW"
    
 }
+|{
+    type:"RESTART"
+}

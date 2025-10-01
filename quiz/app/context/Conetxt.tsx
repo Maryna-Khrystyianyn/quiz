@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { createContext, type ReactNode, useContext, useReducer } from "react";
 import { Answer } from "../assets/type";
@@ -11,6 +11,7 @@ const QuizContext = createContext<{
   chooseQuestion: (questionId: number) => void;
   pickAnswer: (answer: string) => void;
   clickReview: () => void;
+  restart: () => void;
 }>({
   answers: [],
   currentQuestionId: -1,
@@ -18,6 +19,7 @@ const QuizContext = createContext<{
   chooseQuestion: () => {},
   pickAnswer: () => {},
   clickReview: () => {},
+  restart: () => {},
 });
 
 export const useQuizContext = () => useContext(QuizContext);
@@ -46,6 +48,11 @@ export const QuizProvider = ({ children }: { children: ReactNode }) => {
         type: "REVIEW",
       });
     },
+    restart() {
+        dispatch({
+          type: "RESTART",
+        });
+      },
   };
 
   return <QuizContext.Provider value={value}>{children}</QuizContext.Provider>;
