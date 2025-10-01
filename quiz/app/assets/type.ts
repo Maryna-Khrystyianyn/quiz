@@ -1,0 +1,33 @@
+export type Question = {
+  id: number;
+  question: string;
+  options: string[];
+  answer: string;
+};
+
+export type Answer = { 
+  questionId: number;
+  status: boolean;
+};
+
+export type State = {
+  currentQuestionId:number;  
+  answers: Answer[];
+  time?:number;
+  review:boolean;
+
+};
+
+export type Action=
+|{
+    type:"CHOOSE_QUESTION";
+    questionId:number
+}
+|{
+    type:"PICK_ANSWER"
+    answer:string;
+}
+|{
+    type:"REVIEW"
+   
+}
