@@ -20,6 +20,7 @@ const ShowQuestion = () => {
     const currentAnswer = answers.find(
       (item) => item.questionId === currentQuestionId
     );
+    // eslint-disable-next-line react-hooks/rules-of-hooks
     useEffect(() => {
       setSelected(currentAnswer?.answer ?? "");
     }, [currentAnswer]);

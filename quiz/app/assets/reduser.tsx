@@ -16,7 +16,7 @@ export const reducer = (state: State, action: Action) => {
         const answerItem: Answer = {
           questionId: state.currentQuestionId,
           answer: answer,
-          status: answer === question.answer,
+          status: answer === question.answer?true:false,
         };
         return { ...state, answers: [...state.answers, answerItem] };
       }

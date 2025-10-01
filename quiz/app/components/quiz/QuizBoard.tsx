@@ -2,6 +2,7 @@
 import { useQuizContext } from "@/app/context/Conetxt";
 import QuestionList from "./questionList/QuestionList";
 import QuestionView from "./questionView/QuestionView";
+import Result from "./result/Result";
 
 const QuizBoard = () => {
   const { review } = useQuizContext();
@@ -11,13 +12,21 @@ const QuizBoard = () => {
         <h2 className="text-center text-xl text-violet-900"> Question List</h2>
         <QuestionList />
       </div>
-
+      {/* show questions */}
       {!review && (
         <div>
-          {" "}
           <QuestionView />
         </div>
       )}
+      {/* show result */}
+
+      {review && (
+        <div>
+          <Result />
+        </div>
+      )}
+
+
     </div>
   );
 };
