@@ -4,7 +4,7 @@ import QuizBoard from "./components/quiz/QuizBoard";
 
 export default function Home() {
   return (
-    <div className="">
+    <div className="bg-gray-100 h-screen">
   <Header/>
   <QuizBoard/>
     </div>

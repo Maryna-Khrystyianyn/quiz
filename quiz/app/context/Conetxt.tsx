@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, type ReactNode, useReducer } from "react";
+import { createContext, type ReactNode, useContext, useReducer } from "react";
 import { Answer } from "../assets/type";
 import { initialState, reducer } from "../assets/reduser";
 
@@ -19,6 +19,8 @@ const QuizContext = createContext<{
   pickAnswer: () => {},
   clickReview: () => {},
 });
+
+export const useQuizContext = () => useContext(QuizContext);
 
 export const QuizProvider = ({ children }: { children: ReactNode }) => {
   const [state, dispatch] = useReducer(reducer, initialState);

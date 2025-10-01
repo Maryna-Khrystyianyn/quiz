@@ -7,7 +7,8 @@ export type Question = {
 
 export type Answer = { 
   questionId: number;
-  status: boolean;
+  answer:string;
+  status:boolean;
 };
 
 export type State = {
