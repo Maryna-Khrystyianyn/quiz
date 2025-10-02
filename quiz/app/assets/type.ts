@@ -14,7 +14,8 @@ export type Answer = {
 export type State = {
   currentQuestionId:number;  
   answers: Answer[];
-  time?:number;
+  secondsLeft:number;
+  timerActiv:boolean;
   review:boolean;
 
 };
@@ -34,4 +35,7 @@ export type Action=
 }
 |{
     type:"RESTART"
+}
+|{
+    type:"TICK"
 }
